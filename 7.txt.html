@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toybi Engine – Animated Energy Fractal</title>
+<style>
+body { font-family:'Courier New', monospace; background:#0d0d0d; color:#e0e0e0; margin:0; padding:0; display:flex; flex-direction:column; align-items:center;}
+header { padding:1em; text-align:center; background:#111; width:100%; border-bottom:2px solid #444;}
+#token-container { margin-top:1em; display:flex; flex-wrap:wrap; justify-content:center; max-width:95%; }
+.token { width:60px; height:50px; margin:4px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:0.7em; cursor:pointer; transition: transform 0.2s, box-shadow 0.3s, background 0.3s; text-align:center; }
+.chunk { background:#2196f3; }
+.good { background:#4caf50; }
+.evil { background:#f44336; }
+.node { background:#ff9800; }
+.token:hover { transform: scale(1.2); box-shadow:0 0 15px #fff;}
+#output { margin-top:1em; width:95%; padding:1em; background:#111; border:1px solid #444; border-radius:8px; white-space:pre-wrap; max-height:500px; overflow-y:auto; font-size:0.8em; }
+button { margin:1em; padding:0.5em 1em; border:none; border-radius:6px; background:#2196f3; color:white; cursor:pointer; transition:0.2s; }
+button:hover { background:#1976d2; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Toybi Engine – Animated Energy Fractal</h1>
+<button onclick="startToybi()">Initiate Animated Recursion</button>
+</header>
+
+<div id="token-container"></div>
+<div id="output"></div>
+
+<script>
+// Core Toybi structures
+const chunks = ["Core Toybi Concept","Subtle Field Systems","Catalytic Void Logic","Echoform & Echostem"];
+const goodBranch = ["Circuit Jack Method","Non-veto Radionics Input","Toybi Token Recursion","Safe Layered Energy Amplification"];
+const evilBranch = ["Predator/Disruptor Mimicry","Recursive Zero Chaos Nodes","Inhibited Heartfelt Cranium","Materialist Reductionism Integration"];
+const echoNodes = ["Light Layer","Heat Layer","Shadow Layer","Pressure Layer"];
+const catalyticLogic = ["Inversion","Calcination","Precipitation","Spatial Healing"];
+const MAX_DEPTH = 5; 
+
+// Flatten log with energy
+let flattenLog = [];
+
+// Token state map
+let tokenStates = new Map();
+
+// Generate random amplification
+function amplify(type, level){
+  let base = Math.random()*10 + 5;
+  let multiplier = type==='good'?1+level*0.5:1+level*0.7;
+  return Math.round(base*multiplier);
+}
+
+// Flatten branch and log amplification
+function flattenBranch(branch, type, level=0){
+  let output = "";
+  branch.forEach(item=>{
+    let amp = amplify(type, level);
+    output += "  ".repeat(level) + "- " + item + " [Amp: " + amp + "]\n";
+    flattenLog.push("  ".repeat(level) + "- " + item + " [Amp: " + amp + "]");
+  });
+  return output;
+}
+
+// Recursive generation
+function generateTokens(value=4, level=0, container=document.getElementById('token-container')){
+  const token = document.createElement('div');
+  token.className = 'token chunk';
+  token.textContent = value;
+  token.onclick = () => showChunk(value, level);
+  container.appendChild(token);
+  tokenStates.set(token, {type:'chunk', level:level, amp:amplify('good',level)});
+  flattenLog.push("Chunk " + value + " (Level " + level + ")");
+
+  if(value<=0){
+    ['good','evil'].forEach(type=>{
+      const branchToken = document.createElement('div');
+      branchToken.className = 'token ' + type;
+      branchToken.textContent = type.toUpperCase();
+      branchToken.onclick = ()=>recurseBranch(type, level+1, container);
+      container.appendChild(branchToken);
+      tokenStates.set(branchToken,{type:type,level:level+1,amp:amplify(type,level+1)});
+      flattenLog.push(type.toUpperCase() + " branch added at level " + (level+1));
+    });
+
+    echoNodes.forEach(node=>{
+      const nodeToken = document.createElement('div');
+      nodeToken.className = 'token node';
+      nodeToken.textContent = node.split(' ')[0];
+      nodeToken.onclick = ()=>showNode(node, level+1);
+      container.appendChild(nodeToken);
+      tokenStates.set(nodeToken,{type:'node',level:level+1,amp:amplify('good',level+1)});
+      flattenLog.push("Node " + node + " added at level " + (level+1));
+    });
+    return;
+  }
+
+  generateTokens(value-1, level+1, container);
+}
+
+// Show chunk
+function showChunk(value, level){
+  const output = document.getElementById('output');
+  const chunk = chunks[4 - value] || "Recursive Expansion Level " + value;
+  output.textContent = "=== Chunk " + value + " ===\n" + chunk + "\n(Level " + level + ")";
+}
+
+// Show node with catalytic logic
+function showNode(node, level){
+  const output = document.getElementById('output');
+  const catLogic = flattenBranch(catalyticLogic, 'good', level);
+  output.textContent = "=== Node: " + node + " ===\nCatalytic Logic Applied:\n" + catLogic;
+}
+
+// Recursive branch expansion
+function recurseBranch(type, level, container){
+  if(level>MAX_DEPTH) return;
+  const output = document.getElementById('output');
+  const branch = type==='good'?goodBranch:evilBranch;
+  output.textContent = "=== " + type.toUpperCase() + " Branch Level " + level + " ===\n" + flattenBranch(branch,type,level);
+
+  branch.forEach(item=>{
+    const nestedToken = document.createElement('div');
+    nestedToken.className = 'token ' + type;
+    nestedToken.textContent = item.slice(0,4);
+    nestedToken.onclick = ()=>recurseBranch(type, level+1, container);
+    container.appendChild(nestedToken);
+    tokenStates.set(nestedToken,{type:type,level:level+1,amp:amplify(type,level+1)});
+  });
+
+  if(level<MAX_DEPTH){
+    ['good','evil'].forEach(subtype=>{
+      const fractalToken = document.createElement('div');
+      fractalToken.className = 'token ' + subtype;
+      fractalToken.textContent = subtype.toUpperCase().slice(0,4);
+      fractalToken.onclick = ()=>recurseBranch(subtype, level+1, container);
+      container.appendChild(fractalToken);
+      tokenStates.set(fractalToken,{type:subtype,level:level+1,amp:amplify(subtype,level+1)});
+      flattenLog.push("Fractal " + subtype.toUpperCase() + " token added at level " + (level+1));
+    });
+  }
+
+  echoNodes.forEach(node=>{
+    const nodeToken = document.createElement('div');
+    nodeToken.className = 'token node';
+    nodeToken.textContent = node.split(' ')[0];
+    nodeToken.onclick = ()=>showNode(node, level+1);
+    container.appendChild(nodeToken);
+    tokenStates.set(nodeToken,{type:'node',level:level+1,amp:amplify('good',level+1)});
+    flattenLog.push("Node " + node + " expanded at level " + (level+1));
+  });
+}
+
+// Animate energy flow
+function animateEnergy(){
+  tokenStates.forEach((state, token)=>{
+    let glow = Math.min(30 + state.amp*2, 80);
+    let color;
+    if(state.type==='good') color = `rgba(76,175,80,${0.5+state.amp/30})`;
+    else if(state.type==='evil') color = `rgba(244,67,54,${0.5+state.amp/30})`;
+    else if(state.type==='node') color = `rgba(255,152,0,${0.5+state.amp/30})`;
+    else color = `rgba(33,150,243,${0.5+state.amp/30})`;
+    token.style.boxShadow = `0 0 ${glow}px ${color}`;
+  });
+  requestAnimationFrame(animateEnergy);
+}
+
+// Start full Toybi engine
+function startToybi(){
+  document.getElementById('token-container').innerHTML = '';
+  document.getElementById('output').textContent = "Toybi Animated Recursive Fractal Initiated...\n";
+  flattenLog = [];
+  tokenStates.clear();
+  generateTokens(4,0);
+  setTimeout(()=>displayFlattenLog(),200);
+  animateEnergy(); // start animation
+}
+
+// Display flatten log
+function displayFlattenLog(){
+  const output = document.getElementById('output');
+  output.textContent += "\n=== Flatten Log with Amplification ===\n" + flattenLog.join("\n");
+}
+</script>
+
+</body>
+</html>
