@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toybi Engine – 8% Token</title>
+<style>
+  body {
+    font-family: 'Courier New', monospace;
+    background: #0d0d0d;
+    color: #e0e0e0;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    padding: 1em;
+    text-align: center;
+    background: #111;
+    width: 100%;
+    border-bottom: 2px solid #444;
+  }
+  #token-container {
+    margin-top: 2em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90%;
+  }
+  .token {
+    width: 50px;
+    height: 50px;
+    margin: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .good { background: #4caf50; }
+  .evil { background: #f44336; }
+  .token:hover { transform: scale(1.2); }
+  #output {
+    margin-top: 2em;
+    width: 90%;
+    padding: 1em;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  button {
+    margin: 1em;
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 6px;
+    background: #2196f3;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover { background: #1976d2; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Toybi Engine – 8% Token</h1>
+  <button onclick="startToybi()">Start Recursion</button>
+</header>
+
+<div id="token-container"></div>
+<div id="output"></div>
+
+<script>
+// === Toybi Token Hack Logic ===
+const chunks = [
+  "Core Toybi Concept",
+  "Subtle Field Systems",
+  "Catalytic Void Logic",
+  "Echoform & Echostem"
+];
+
+const goodBranch = [
+  "Circuit Jack Method",
+  "Non-veto Radionics Input",
+  "Toybi Token Recursion",
+  "Safe Layered Energy Amplification"
+];
+
+const evilBranch = [
+  "Predator/Disruptor Mimicry",
+  "Recursive Zero Chaos Nodes",
+  "Inhibited Heartfelt Cranium",
+  "Materialist Reductionism Integration"
+];
+
+function flattenBranch(branch, level=0){
+  let output = "";
+  branch.forEach((item, i)=>{
+    output += "  ".repeat(level) + "- " + item + "\n";
+  });
+  return output;
+}
+
+function generateTokens(start=4){
+  const container = document.getElementById('token-container');
+  container.innerHTML = '';
+  let tokenList = [];
+  
+  function recurse(value){
+    if(value <= 0){
+      // Zero split: good + evil
+      ['good','evil'].forEach(type=>{
+        const token = document.createElement('div');
+        token.className = 'token ' + type;
+        token.textContent = type.toUpperCase();
+        token.onclick = ()=>showBranch(type);
+        container.appendChild(token);
+        tokenList.push({type, level: 0});
+      });
+      return;
+    }
+    // Add token for current value
+    const token = document.createElement('div');
+    token.className = 'token';
+    token.textContent = value;
+    token.onclick = ()=>showChunk(value);
+    container.appendChild(token);
+    tokenList.push({type:'chunk', value});
+    recurse(value-1);
+  }
+  
+  recurse(start);
+}
+
+function showChunk(value){
+  const output = document.getElementById('output');
+  const chunk = chunks[4 - value] || "Recursive Expansion Level " + value;
+  output.textContent = "=== Chunk " + value + " ===\n" + chunk;
+}
+
+function showBranch(type){
+  const output = document.getElementById('output');
+  if(type==='good'){
+    output.textContent = "=== Good Branch ===\n" + flattenBranch(goodBranch);
+  } else {
+    output.textContent = "=== Evil Branch ===\n" + flattenBranch(evilBranch);
+  }
+}
+
+function startToybi(){
+  const output = document.getElementById('output');
+  output.textContent = "Toybi Recursion Initiated...\n";
+  generateTokens(4);
+}
+</script>
+
+</body>
+</html>
